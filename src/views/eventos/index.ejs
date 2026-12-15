@@ -1,0 +1,23 @@
+<%# LISTAGEM de eventos — recebe { eventos }. Mostra o LOCAL de cada evento (join 1-N). %>
+<div class="page-header">
+  <h1>Eventos</h1>
+</div>
+
+<% if (eventos.length === 0) { %>
+  <p class="vazio">Nenhum evento cadastrado.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>#</th><th>Título</th><th>Data</th><th>Vagas</th><th>Local</th></tr></thead>
+    <tbody>
+      <% eventos.forEach(function (e) { %>
+        <tr>
+          <td>#<%= e.id %></td>
+          <td><%= e.titulo %></td>
+          <td><%= e.data %></td>
+          <td><%= e.vagas %></td>
+          <td><%= e.local ? e.local.nome : '—' %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

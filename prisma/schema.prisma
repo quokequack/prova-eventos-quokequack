@@ -1,0 +1,28 @@
+// Prisma Schema (SQLite). Os blocos generator/datasource já estão prontos.
+//
+// SUA TAREFA (núcleo): modelar o 1-N
+//   - Local:  nome (obrigatório), cidade (obrigatório).
+//   - Evento: titulo, data (texto AAAA-MM-DD), vagas (inteiro) e PERTENCE A UM Local.
+//             Um Local pode sediar VÁRIOS Eventos.
+//
+// SUA TAREFA (bônus): o N-N com entidade de junção
+//   - Participante: nome, email (ÚNICO).
+//   - Inscricao:    liga UM Participante a UM Evento; o par deve ser ÚNICO.
+//
+// Dicas: de que lado fica a chave estrangeira no 1-N? Como declarar os dois lados?
+// Para o N-N com atributos, a junção é um model próprio com dois @relation.
+// Depois de modelar, rode:  npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// TODO (núcleo): model Local  { ... }
+// TODO (núcleo): model Evento { ... }
+// TODO (bônus):  model Participante { ... }
+// TODO (bônus):  model Inscricao    { ... }
