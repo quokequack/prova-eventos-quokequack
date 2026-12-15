@@ -10,12 +10,40 @@
 //   validarInscricao    — participanteId e eventoId inteiros válidos.
 
 export function validarLocal(req, res, next) {
-  // TODO: validar req.body.{nome, cidade}
+
+  const { nome, cidade} = req.body ?? {}
+  erros = []
+  if(typeof nome !== "string") erros.push('nome é obrigatório')
+  if(typeof cidade !== "string") erros.push('cidade é obrigatório')
+
+
+  if(erros.length) return res.status(400).json({erros})
   next();
 }
 
 export function validarEvento(req, res, next) {
-  // TODO: validar req.body.{titulo, data, vagas, localId}
+    const { titulo, data, vagas, localId} = req.body ?? {}
+    erros = []
+
+    if(typeof titulo !== string || !titulo) erros.push('titulo é obrigatório')
+    if(typeof data !== "string" || !data){
+      erros.push('data é obrigatório')
+    }
+
+    if(!vagas){
+      erros.push('o número de vagas é obrigatório')
+    }
+
+    if(typeof vagas !== "number" || preco <= 0){
+      erros.push('vagas deve ser um número e maior que 0!')
+    }
+
+    if(!localId){
+      erros.push('local é obrigatório!')
+    }
+    
+    if(erros.length) return res.status(400).json({erros})
+  
   next();
 }
 

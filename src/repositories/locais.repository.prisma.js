@@ -11,6 +11,12 @@ export class LocaisRepositoryPrisma {
     return await prisma.local.findUnique({where: {id}})
   }
 
+  async buscaPorNome(nome){
+    const alvo = nome.trim().toLowerCase();
+    const todos = await prisma.local.findMany();
+    return todos.find((local) => local.nome.trim().toLowerCase() === alvo) ?? null;
+  }
+
   async criar({nome, cidade}) {
     return await prisma.local.create({
       data: {
