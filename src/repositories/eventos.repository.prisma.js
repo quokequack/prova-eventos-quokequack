@@ -1,5 +1,4 @@
 import { prisma } from '../config/database.js';
-import {AppError} from '../utils/appError.js'
 // REPOSITÓRIO de Evento.
 // IMPORTANTE: na listagem, TRAGA JUNTO o local de cada evento (include) — a API e a
 // tela precisam do nome do local. Métodos: listarTodos(), buscarPorId(id), criar(dados).

@@ -1,4 +1,4 @@
-import { AppError } from "../utils/appError";
+import { AppError } from '../utils/appError.js';
 
 // SERVIÇO de Local — regras de negócio. Métodos: listar(), criar(dados).
 export class LocaisService {

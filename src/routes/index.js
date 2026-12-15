@@ -3,7 +3,7 @@ import { LocaisRepositoryPrisma } from '../repositories/locais.repository.prisma
 import { LocaisService } from '../services/locais.service.js'
 import { LocaisController } from '../controllers/locais.controller.js';
 import { EventosRepositoryPrisma } from '../repositories/eventos.repository.prisma.js'
-import { EventosService, EventosService } from '../services/eventos.service.js';
+import { EventosService } from '../services/eventos.service.js';
 import { EventosController } from '../controllers/eventos.controller.js'
 
 import {validarLocal, validarEvento} from '../middlewares/validacao.middleware.js'
@@ -37,7 +37,7 @@ export function criarRotas() {
   router.get("api/locais", locais.listar);
   router.post("api/locais", validarLocal, locais.criar);
 
-  router.get("api/eventos", eventos.listar);
+  router.get("api/eventos", eventos.listarApi);
   router.post("api/eventos", validarEvento, eventos.criar);
 
   return router;
